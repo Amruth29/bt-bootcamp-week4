@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 10 - Closures</title>
+</head>
+<body>
+  <h2>Lab 10: Closures for Membership Offers</h2>
+  <p>Open Console (F12)</p>
+
+  <script>
+    function getDiscountFunction(membershipType) {
+      let discountRate = 0;
+
+      if (membershipType === "Silver") {
+        discountRate = 0.05;
+      } else if (membershipType === "Gold") {
+        discountRate = 0.10;
+      } else if (membershipType === "Platinum") {
+        discountRate = 0.15;
+      }
+
+      // Closure: this function remembers discountRate
+      return function (baseAmount) {
+        let discountAmount = baseAmount * discountRate;
+        let finalAmount = baseAmount - discountAmount;
+
+        console.log("Membership:", membershipType);
+        console.log("Base Amount:", baseAmount);
+        console.log("Discount Applied:", discountAmount);
+        console.log("Final Amount:", finalAmount);
+
+        return finalAmount;
+      };
+    }
+
+    // Example usage
+    let membershipType = prompt("Enter membership type (Silver/Gold/Platinum):");
+    let baseAmount = Number(prompt("Enter base amount:"));
+
+    let discountCalculator = getDiscountFunction(membershipType);
+    discountCalculator(baseAmount);
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 5 Invoice</title>
+</head>
+<body>
+  <h2>Final Invoice</h2>
+  <p>Open Console (F12) to view full invoice</p>
+
+  <script>
+    // -------- Item Details --------
+    let item = {
+      code: "ITM101",
+      description: "Wireless Keyboard",
+      quantity: 2,
+      price: 2500
+    };
+
+    let subtotal = item.quantity * item.price;
+
+    // -------- Lab 2: Discount --------
+    let discountRate = 0.10;
+    let discountAmount = subtotal * discountRate;
+    let discountedTotal = subtotal - discountAmount;
+
+    // -------- Lab 3: GST & Platform Fee --------
+    let gstRate = 0.18;
+    let platformFeeRate = 0.002;
+
+    let gstAmount = discountedTotal * gstRate;
+    let platformFee = discountedTotal * platformFeeRate;
+
+    let totalWithTax = discountedTotal + gstAmount + platformFee;
+
+    // -------- Lab 4: Payment Charges --------
+    let paymentMode = "Card";
+    let surcharge = 0;
+    let convenienceFee = 0;
+
+    if (paymentMode === "Card" && totalWithTax < 1000) {
+      surcharge = totalWithTax * 0.025;
+    } else {
+      convenienceFee = totalWithTax * 0.01;
+    }
+
+    let finalAmount = totalWithTax + surcharge + convenienceFee;
+
+    // -------- Lab 5: Invoice Generation --------
+    let invoiceNumber = "INV-" + Math.floor(Math.random() * 100000);
+    let invoiceDate = new Date();
+
+    let billSummary = `
+    Invoice No: ${invoiceNumber}
+    Date: ${invoiceDate}
+
+    Item Code: ${item.code}
+    Description: ${item.description}
+    Quantity: ${item.quantity}
+    Unit Price: ₹${item.price}
+
+    Subtotal: ₹${subtotal}
+    Discount: ₹${discountAmount}
+    GST: ₹${gstAmount}
+    Platform Fee: ₹${platformFee}
+    Surcharge: ₹${surcharge}
+    Convenience Fee: ₹${convenienceFee}
+
+    Final Payable Amount: ₹${finalAmount}
+    `;
+
+    console.log(billSummary);
+
+    alert(
+      billSummary +
+      "\n\nPayment Successful\nInvoice Generated"
+    );
+  </script>
+</body>
+</html>

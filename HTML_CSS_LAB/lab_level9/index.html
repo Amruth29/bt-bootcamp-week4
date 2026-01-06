@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB 9 – UX & Polish</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+<!-- 🔹 Sticky Header -->
+<header class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-md">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+        <h1 class="text-xl font-semibold">BT Dashboard</h1>
+
+        <!-- Dark Mode Toggle -->
+        <button id="toggleDark"
+                class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-gray-700
+                       hover:bg-gray-300 dark:hover:bg-gray-600
+                       focus:outline-none focus:ring-2 focus:ring-blue-500
+                       transition">
+            Toggle Dark Mode
+        </button>
+    </div>
+</header>
+
+<!-- 🔹 Main Content -->
+<main class="max-w-6xl mx-auto p-6">
+
+    <h2 class="text-2xl font-bold mb-6">UX Enhanced Cards</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md
+                    hover:shadow-xl hover:-translate-y-2
+                    transition-all duration-300
+                    focus-within:ring-2 focus-within:ring-blue-500">
+            <h3 class="text-lg font-semibold mb-2">HTML Basics</h3>
+            <p class="text-sm mb-4">Progress: 100%</p>
+            <button class="px-4 py-2 bg-blue-600 text-white rounded
+                           hover:bg-blue-700 focus:outline-none
+                           focus:ring-2 focus:ring-blue-400 transition">
+                View
+            </button>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md
+                    hover:shadow-xl hover:-translate-y-2
+                    transition-all duration-300">
+            <h3 class="text-lg font-semibold mb-2">CSS Advanced</h3>
+            <p class="text-sm mb-4">Progress: 85%</p>
+            <button class="px-4 py-2 bg-green-600 text-white rounded
+                           hover:bg-green-700 focus:ring-2 focus:ring-green-400 transition">
+                View
+            </button>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md
+                    hover:shadow-xl hover:-translate-y-2
+                    transition-all duration-300">
+            <h3 class="text-lg font-semibold mb-2">JavaScript</h3>
+            <p class="text-sm mb-4">Progress: 60%</p>
+            <button class="px-4 py-2 bg-purple-600 text-white rounded
+                           hover:bg-purple-700 focus:ring-2 focus:ring-purple-400 transition">
+                View
+            </button>
+        </div>
+
+    </div>
+</main>
+
+<!-- 🔹 Footer -->
+<footer class="text-center py-6 text-sm text-gray-600 dark:text-gray-400">
+    © 2026 BT Bootcamp – Lab Level 9
+</footer>
+
+<!-- 🔹 Dark Mode Script -->
+<script>
+    const toggleBtn = document.getElementById("toggleDark");
+    toggleBtn.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+    });
+</script>
+
+</body>
+</html>

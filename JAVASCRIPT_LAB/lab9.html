@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 9 - Error Handling</title>
+</head>
+<body>
+  <h2>Lab 9: Error Handling & Custom Exceptions</h2>
+  <p>Open Console (F12)</p>
+
+  <script>
+    class ValidationError extends Error {
+      constructor(message) {
+        super(message);
+        this.name = "ValidationError";
+      }
+    }
+
+    try {
+      let quantity = Number(prompt("Enter quantity:"));
+      let price = Number(prompt("Enter price per item:"));
+      let email = prompt("Enter email:");
+      let paymentMode = prompt("Enter payment mode (Card/UPI/Cash):");
+
+      if (!quantity || quantity <= 0) {
+        throw new ValidationError("Quantity must be greater than 0");
+      }
+
+      if (!price || price <= 0) {
+        throw new ValidationError("Price must be greater than 0");
+      }
+
+      let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        throw new ValidationError("Invalid email format");
+      }
+
+      if (!paymentMode) {
+        throw new ValidationError("Payment mode cannot be empty");
+      }
+
+      let total = quantity * price;
+      console.log("✅ Order processed successfully");
+      console.log("Quantity:", quantity);
+      console.log("Price:", price);
+      console.log("Total Amount:", total);
+      console.log("Payment Mode:", paymentMode);
+      console.log("Email:", email);
+
+    } catch (error) {
+      if (error instanceof ValidationError) {
+        console.error("⚠️ Validation Error:", error.message);
+        alert(error.message);
+      } else {
+        console.error("❌ System Error:", error.message);
+        alert("Something went wrong!");
+      }
+    } finally {
+      console.log("🔚 Execution completed (finally block executed)");
+    }
+  </script>
+</body>
+</html>

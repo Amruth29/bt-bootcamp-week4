@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 3</title>
+</head>
+<body>
+  <h2>Lab 3: GST & Platform Fee</h2>
+  <p>Open Console (F12) to view calculations</p>
+
+  <script>
+    // -------- Lab 1 Base Amount --------
+    let grandTotal = 5000;
+
+    // -------- Lab 2: Membership Discount --------
+    let membership = prompt("Are you a member? (yes/no)").toLowerCase();
+    let discountRate = 0;
+
+    if (membership === "yes") {
+      let membershipType = prompt(
+        "Enter membership type (Silver / Gold / Platinum)"
+      ).toLowerCase();
+
+      if (membershipType === "silver") {
+        discountRate = 0.05;
+      } else if (membershipType === "gold") {
+        discountRate = 0.10;
+      } else if (membershipType === "platinum") {
+        discountRate = 0.15;
+      } else {
+        alert("Invalid membership type. No discount applied.");
+      }
+    }
+
+    let discountAmount = grandTotal * discountRate;
+    let discountedTotal = grandTotal - discountAmount;
+
+    // -------- Lab 3: GST & Platform Fee --------
+    let gstRate = 0.18;
+    let platformFeeRate = 0.002;
+
+    let gstAmount = discountedTotal * gstRate;
+    let platformFee = discountedTotal * platformFeeRate;
+
+    let totalWithTax = discountedTotal + gstAmount + platformFee;
+
+    // -------- Output --------
+    console.log("Grand Total:", grandTotal);
+    console.log("Discount Amount:", discountAmount);
+    console.log("Discounted Total:", discountedTotal);
+    console.log("GST Amount:", gstAmount);
+    console.log("Platform Fee:", platformFee);
+    console.log("Final Payable Amount:", totalWithTax);
+
+    alert(
+      "Price Summary\n\n" +
+      "Original Amount: ₹" + grandTotal + "\n" +
+      "Discount: ₹" + discountAmount + "\n" +
+      "GST: ₹" + gstAmount + "\n" +
+      "Platform Fee: ₹" + platformFee + "\n\n" +
+      "Final Amount to Pay: ₹" + totalWithTax
+    );
+  </script>
+</body>
+</html>

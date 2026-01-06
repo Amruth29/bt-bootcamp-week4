@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 2</title>
+</head>
+<body>
+  <h2>Lab 2: Membership Discount</h2>
+  <p>Open Console (F12) to view details</p>
+
+  <script>
+    // Assume grand total from Lab 1
+    let grandTotal = 5000;  // sample value
+
+    let membership = prompt("Are you a member? (yes/no)").toLowerCase();
+    let discountRate = 0;
+
+    if (membership === "yes") {
+      let membershipType = prompt(
+        "Enter membership type (Silver / Gold / Platinum)"
+      ).toLowerCase();
+
+      if (membershipType === "silver") {
+        discountRate = 0.05;
+      } else if (membershipType === "gold") {
+        discountRate = 0.10;
+      } else if (membershipType === "platinum") {
+        discountRate = 0.15;
+      } else {
+        alert("Invalid membership type. No discount applied.");
+      }
+    }
+
+    let discountAmount = grandTotal * discountRate;
+    let discountedTotal = grandTotal - discountAmount;
+
+    console.log("Grand Total:", grandTotal);
+    console.log("Discount Rate:", discountRate);
+    console.log("Discount Amount:", discountAmount);
+    console.log("Final Payable Amount:", discountedTotal);
+
+    alert(
+      "Original Amount: ₹" + grandTotal +
+      "\nDiscount Applied: ₹" + discountAmount +
+      "\nFinal Amount to Pay: ₹" + discountedTotal
+    );
+  </script>
+</body>
+</html>

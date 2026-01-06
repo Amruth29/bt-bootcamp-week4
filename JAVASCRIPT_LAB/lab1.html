@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 1</title>
+</head>
+<body>
+  <h2>Open Console to see output</h2>
+
+  <script>
+    let cart = [];
+    let addMore = true;
+
+    while (addMore) {
+      let itemCode = prompt("Enter item code:");
+      let description = prompt("Enter item description:");
+      let quantity = Number(prompt("Enter quantity:"));
+      let pricePerUnit = Number(prompt("Enter price per unit:"));
+
+      let totalPrice = quantity * pricePerUnit;
+
+      cart.push({
+        itemCode,
+        description,
+        quantity,
+        pricePerUnit,
+        totalPrice
+      });
+
+      addMore = prompt("Add another item? (yes/no)").toLowerCase() === "yes";
+    }
+
+    let grandTotal = 0;
+    cart.forEach(item => grandTotal += item.totalPrice);
+
+    console.log("Cart Items:", cart);
+    console.log("Grand Total:", grandTotal);
+  </script>
+</body>
+</html>

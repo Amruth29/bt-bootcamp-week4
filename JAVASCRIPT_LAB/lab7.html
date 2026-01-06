@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 7</title>
+</head>
+<body>
+  <h2>Persistent Cart Demo</h2>
+  <p>Open Console (F12) for details</p>
+
+  <script>
+    // ---------- Check Existing Cart ----------
+    let savedData = localStorage.getItem("savedCart");
+
+    let cartItems = [];
+    let invoiceData = null;
+    let email = "";
+    let timestamp = new Date();
+
+    if (savedData) {
+      let resume = confirm("Previous cart found. Resume?");
+
+      if (resume) {
+        let parsedData = JSON.parse(savedData);
+        cartItems = parsedData.cartItems;
+        invoiceData = parsedData.invoiceData;
+        email = parsedData.email;
+        timestamp = parsedData.timestamp;
+
+        console.log("Resumed Cart:", cartItems);
+        console.log("Invoice:", invoiceData);
+        alert("Cart resumed successfully!");
+      } else {
+        localStorage.removeItem("savedCart");
+        alert("Starting fresh cart");
+      }
+    }
+
+    // ---------- Create New Cart if Empty ----------
+    if (cartItems.length === 0) {
+      cartItems.push({
+        code: "ITM101",
+        name: "Wireless Keyboard",
+        qty: 2,
+        price: 2500
+      });
+    }
+
+    // ---------- Calculate Totals ----------
+    let subtotal = cartItems.reduce(
+      (sum, item) => sum + item.qty * item.price,
+      0
+    );
+
+    let discount = subtotal * 0.10;
+    let discountedTotal = subtotal - discount;
+
+    let gst = discountedTotal * 0.18;
+    let platformFee = discountedTotal * 0.002;
+
+    let finalAmount = discountedTotal + gst + platformFee;
+
+    // ---------- Generate Invoice ----------
+    invoiceData = {
+      invoiceNumber: "INV-" + Math.floor(Math.random() * 100000),
+      subtotal,
+      discount,
+      gst,
+      platformFee,
+      finalAmount
+    };
+
+    // ---------- Email ----------
+    email = prompt("Enter email (@karunya.edu)");
+
+    if (!email.endsWith("@karunya.edu")) {
+      alert("Invalid email. Invoice not saved.");
+    } else {
+      // ---------- Save to localStorage ----------
+      let savePayload = {
+        cartItems,
+        invoiceData,
+        email,
+        timestamp: new Date()
+      };
+
+      localStorage.setItem(
+        "savedCart",
+        JSON.stringify(savePayload)
+      );
+
+      console.log("Saved Cart Data:", savePayload);
+
+      alert(
+        "Checkout completed!\n" +
+        "Invoice saved locally."
+      );
+    }
+  </script>
+</body>
+</html>

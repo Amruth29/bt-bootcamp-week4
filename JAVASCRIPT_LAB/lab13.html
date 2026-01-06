@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 13 - Callback Billing</title>
+</head>
+<body>
+  <h2>Lab 13: Callback for Billing Completion</h2>
+  <p>Open Console (F12)</p>
+
+  <script>
+    function completeBilling(callbackFn) {
+      console.log("Calculating final bill...");
+
+      let invoiceData = {
+        invoiceNumber: "INV" + Math.floor(Math.random() * 10000),
+        amount: 2499,
+        date: new Date().toLocaleString()
+      };
+
+      console.log("Billing completed");
+
+      // Trigger callback
+      callbackFn(invoiceData);
+    }
+
+    function showInvoice(invoice) {
+      console.log("----- INVOICE -----");
+      console.log("Invoice No:", invoice.invoiceNumber);
+      console.log("Amount:", invoice.amount);
+      console.log("Date:", invoice.date);
+    }
+
+    function sendThankYou(invoice) {
+      console.log("Thank you for your payment!");
+      console.log("Your invoice", invoice.invoiceNumber, "has been generated.");
+    }
+
+    // Choose which callback to use
+    completeBilling(showInvoice);
+    // completeBilling(sendThankYou);
+  </script>
+</body>
+</html>

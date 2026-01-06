@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 4</title>
+</head>
+<body>
+  <h2>Lab 4: Payment Mode Charges</h2>
+  <p>Open Console (F12) to view calculations</p>
+
+  <script>
+    // -------- Lab 1: Base Amount --------
+    let grandTotal = 5000;
+
+    // -------- Lab 2: Membership Discount --------
+    let membership = prompt("Are you a member? (yes/no)").toLowerCase();
+    let discountRate = 0;
+
+    if (membership === "yes") {
+      let membershipType = prompt(
+        "Enter membership type (Silver / Gold / Platinum)"
+      ).toLowerCase();
+
+      if (membershipType === "silver") {
+        discountRate = 0.05;
+      } else if (membershipType === "gold") {
+        discountRate = 0.10;
+      } else if (membershipType === "platinum") {
+        discountRate = 0.15;
+      }
+    }
+
+    let discountAmount = grandTotal * discountRate;
+    let discountedTotal = grandTotal - discountAmount;
+
+    // -------- Lab 3: GST & Platform Fee --------
+    let gstRate = 0.18;
+    let platformFeeRate = 0.002;
+
+    let gstAmount = discountedTotal * gstRate;
+    let platformFee = discountedTotal * platformFeeRate;
+
+    let totalWithTax = discountedTotal + gstAmount + platformFee;
+
+    // -------- Lab 4: Payment Mode Charges --------
+    let paymentMode = prompt(
+      "Enter payment mode (Card / UPI / Cash)"
+    ).toLowerCase();
+
+    let surcharge = 0;
+    let convenienceFee = 0;
+
+    if (paymentMode === "card" && totalWithTax < 1000) {
+      surcharge = totalWithTax * 0.025;
+    } else {
+      convenienceFee = totalWithTax * 0.01;
+    }
+
+    let finalTotalBeforeInvoice =
+      totalWithTax + surcharge + convenienceFee;
+
+    // -------- Output --------
+    console.log("Grand Total:", grandTotal);
+    console.log("Discounted Total:", discountedTotal);
+    console.log("Total With Tax:", totalWithTax);
+    console.log("Surcharge:", surcharge);
+    console.log("Convenience Fee:", convenienceFee);
+    console.log("Final Total:", finalTotalBeforeInvoice);
+
+    alert(
+      "Payment Summary\n\n" +
+      "Total With Tax: ₹" + totalWithTax + "\n" +
+      "Surcharge: ₹" + surcharge + "\n" +
+      "Convenience Fee: ₹" + convenienceFee + "\n\n" +
+      "Final Amount Before Invoice: ₹" + finalTotalBeforeInvoice
+    );
+  </script>
+</body>
+</html>

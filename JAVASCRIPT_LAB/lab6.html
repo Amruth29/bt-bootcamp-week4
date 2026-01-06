@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BT Bootcamp - Lab 6</title>
+</head>
+<body>
+  <h2>Invoice Email Confirmation</h2>
+  <p>Open Console (F12) to view invoice JSON</p>
+
+  <script>
+    // -------- Item Details --------
+    let item = {
+      code: "ITM101",
+      description: "Wireless Keyboard",
+      quantity: 2,
+      price: 2500
+    };
+
+    let subtotal = item.quantity * item.price;
+
+    // -------- Discount --------
+    let discountRate = 0.10;
+    let discountAmount = subtotal * discountRate;
+    let discountedTotal = subtotal - discountAmount;
+
+    // -------- GST & Platform Fee --------
+    let gstRate = 0.18;
+    let platformFeeRate = 0.002;
+
+    let gstAmount = discountedTotal * gstRate;
+    let platformFee = discountedTotal * platformFeeRate;
+    let totalWithTax = discountedTotal + gstAmount + platformFee;
+
+    // -------- Payment Mode Charges --------
+    let paymentMode = "UPI";
+    let surcharge = 0;
+    let convenienceFee = totalWithTax * 0.01;
+
+    let finalAmount = totalWithTax + surcharge + convenienceFee;
+
+    // -------- Invoice Generation --------
+    let invoiceNumber = "INV-" + Math.floor(Math.random() * 100000);
+    let invoiceDate = new Date();
+
+    let invoiceData = {
+      invoiceNumber,
+      invoiceDate,
+      item,
+      subtotal,
+      discountAmount,
+      gstAmount,
+      platformFee,
+      surcharge,
+      convenienceFee,
+      finalAmount
+    };
+
+    // -------- Lab 6: Email Simulation --------
+    let emailAddress = prompt("Enter your email (@karunya.edu)");
+
+    if (!emailAddress.endsWith("@karunya.edu")) {
+      alert("Invalid email domain. Use @karunya.edu");
+    } else {
+      console.log("Invoice sent to:", emailAddress);
+
+      let invoiceJSON = JSON.stringify(invoiceData, null, 2);
+      console.log("Invoice JSON:\n", invoiceJSON);
+
+      // Save to local storage
+      localStorage.setItem("latestInvoice", invoiceJSON);
+
+      alert(
+        "Thank you for your purchase!\n" +
+        "Invoice sent to " + emailAddress
+      );
+    }
+  </script>
+</body>
+</html>

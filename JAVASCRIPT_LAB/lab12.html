@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 12 - Inventory Lookup</title>
+</head>
+<body>
+  <h2>Lab 12: Inventory Lookup using Promises</h2>
+  <p>Open Console (F12)</p>
+
+  <script>
+    const inventoryDB = {
+      P101: 10,
+      P102: 3,
+      P103: 0
+    };
+
+    function checkInventory(itemCode, requestedQty) {
+      return new Promise((resolve, reject) => {
+        console.log("Checking inventory for", itemCode);
+
+        setTimeout(() => {
+          let stockQuantity = inventoryDB[itemCode];
+
+          if (stockQuantity === undefined) {
+            reject("Item not found in inventory");
+          } 
+          else if (requestedQty <= stockQuantity) {
+            resolve(`Stock available: ${stockQuantity}`);
+          } 
+          else {
+            reject(`Only ${stockQuantity} items available`);
+          }
+        }, 2000); // simulate API delay
+      });
+    }
+
+    let itemCode = prompt("Enter item code (P101 / P102 / P103):");
+    let requestedQty = Number(prompt("Enter quantity required:"));
+
+    checkInventory(itemCode, requestedQty)
+      .then(message => {
+        console.log("SUCCESS:", message);
+        console.log("Proceed to checkout");
+      })
+      .catch(error => {
+        console.error("ERROR:", error);
+        console.log("Cannot proceed to checkout");
+      });
+  </script>
+</body>
+</html>

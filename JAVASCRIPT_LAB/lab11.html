@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lab 11 - Async Payment</title>
+</head>
+<body>
+  <h2>Lab 11: Asynchronous Payment Confirmation</h2>
+  <p>Open Console (F12)</p>
+
+  <script>
+    function processPayment(paymentMode) {
+      return new Promise((resolve, reject) => {
+        console.log("Processing payment via", paymentMode, "...");
+
+        setTimeout(() => {
+          let success = Math.random() > 0.2; // 80% success chance
+
+          if (success) {
+            resolve("Payment Successful");
+          } else {
+            reject("Payment Failed");
+          }
+        }, 3000); // 3 seconds delay
+      });
+    }
+
+    async function confirmPayment() {
+      let paymentMode = prompt("Enter payment mode (Card / UPI / Cash):");
+
+      try {
+        console.log("Please wait... Payment is processing");
+
+        let paymentStatus = await processPayment(paymentMode);
+
+        console.log(paymentStatus);
+        console.log("Invoice Generated Successfully");
+
+        let transactionResult = {
+          mode: paymentMode,
+          status: paymentStatus,
+          time: new Date().toLocaleString()
+        };
+
+        console.log("Transaction Details:", transactionResult);
+      } catch (error) {
+        console.error(error);
+        console.log("Please try again");
+      }
+    }
+
+    confirmPayment();
+  </script>
+</body>
+</html>
